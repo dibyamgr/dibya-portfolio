@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.data
+.env*.local
+.env
+next-env.d.ts
+tsconfig.tsbuildinfo
+.DS_Store
+.claude/
+
+# songs are copyrighted: upload them to the host, don't commit them
+public/music/*
+!public/music/.gitkeep
