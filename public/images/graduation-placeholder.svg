@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3466"/><stop offset="1" stop-color="#0A1428"/></linearGradient></defs>
+  <rect width="400" height="500" fill="url(#g)"/>
+  <circle cx="300" cy="110" r="36" fill="#DCE6FF" opacity=".85"/>
+  <path d="M0 420 L90 330 L150 380 L230 290 L320 370 L400 320 V500 H0Z" fill="#2E5BD8" opacity=".55"/>
+  <g transform="translate(200 250)" fill="none" stroke="#F1F3F4" stroke-width="5" stroke-linejoin="round">
+    <path d="M-80 -10 L0 -45 L80 -10 L0 25 Z" fill="#0A1428"/>
+    <path d="M-45 5 V40 C-45 55 45 55 45 40 V5"/>
+    <path d="M80 -10 V40"/><circle cx="80" cy="46" r="6" fill="#F1F3F4"/>
+  </g>
+  <text x="200" y="470" text-anchor="middle" font-family="monospace" font-size="15" letter-spacing="3" fill="#9DBBFF">YOUR GRADUATION PHOTO</text>
+</svg>
