@@ -14,7 +14,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/dibyaranisarumagar',
   github: 'https://github.com/dibyamgr',
   instagram: 'https://www.instagram.com/[your-handle]',
-  resume: '/Dibya_Rani_Saru_Magar_Software_Engineer_Resume.pdf',
+  resume: '/',
   intro:
     'a software engineer with six years of full-stack experience, now focused on AI: RAG systems, agents and LLM workflows built into real products.',
   summary:
@@ -110,28 +110,6 @@ export const camps: Camp[] = [
     ],
   },
   {
-    slug: 'skill-squirrel',
-    site: 'https://skillsquirrel.com', // add the website
-    n: 3,
-    company: 'Skill Squirrel',
-    role: 'Full Stack Java Developer (Part-time)',
-    when: 'Nov 2024 – Oct 2026',
-    where: 'Remote',
-    camp: 'Camp II',
-    altitude: '6,400 m',
-    lead: 'Candidate onboarding, credential verification and employer workflows.',
-    highlights: [
-      'Built Spring Boot backend services and REST APIs for candidate onboarding, credential verification, employer workflows and profile management, using PostgreSQL as the relational data store.',
-      'Developed React/Next.js and TypeScript front ends for candidate, employer and admin workflows, secured with JWT authentication and role-based permissions.',
-      'Improved API responsiveness and production reliability through query optimization, Redis caching and asynchronous processing; deployed to AWS with Docker and CI/CD pipelines.',
-      'Used Claude Code daily for implementation, refactoring and test writing on Spring Boot and React features, reviewing and running tests on every generated change before merging.',
-      'Worked with product and business stakeholders to troubleshoot integration issues and resolve production defects in live platform features.',
-    ],
-    metrics: [],
-    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'Next.js', 'TypeScript', 'JWT', 'Redis', 'AWS', 'Docker', 'Claude Code'],
-    quote: 'The mountain doesn’t care about your title. Pack light, keep climbing.',
-  },
-  {
     slug: 'angler',
     site: 'https://www.anglersolutions.ca/', // add the website
     n: 4,
@@ -173,6 +151,28 @@ export const camps: Camp[] = [
     metrics: [],
     stack: ['HTML5 Canvas', 'SVG', 'CSS', 'Leaflet.js', 'Flask', 'Jinja2', 'TypeScript'],
     quote: 'It is not the mountain we conquer, but ourselves. — Edmund Hillary',
+  },
+  {
+    slug: 'skill-squirrel',
+    site: 'https://skillsquirrel.com', // add the website
+    n: 3,
+    company: 'Skill Squirrel',
+    role: 'Full Stack Java Developer (Part-time)',
+    when: 'Nov 2025 – Oct 2026',
+    where: 'Remote',
+    camp: 'Camp II',
+    altitude: '6,400 m',
+    lead: 'Candidate onboarding, credential verification and employer workflows.',
+    highlights: [
+      'Built Spring Boot backend services and REST APIs for candidate onboarding, credential verification, employer workflows and profile management, using PostgreSQL as the relational data store.',
+      'Developed React/Next.js and TypeScript front ends for candidate, employer and admin workflows, secured with JWT authentication and role-based permissions.',
+      'Improved API responsiveness and production reliability through query optimization, Redis caching and asynchronous processing; deployed to AWS with Docker and CI/CD pipelines.',
+      'Used Claude Code daily for implementation, refactoring and test writing on Spring Boot and React features, reviewing and running tests on every generated change before merging.',
+      'Worked with product and business stakeholders to troubleshoot integration issues and resolve production defects in live platform features.',
+    ],
+    metrics: [],
+    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'Next.js', 'TypeScript', 'JWT', 'Redis', 'AWS', 'Docker', 'Claude Code'],
+    quote: 'The mountain doesn’t care about your title. Pack light, keep climbing.',
   },
 ];
 
