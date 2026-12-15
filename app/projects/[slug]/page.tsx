@@ -33,6 +33,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     { id: 'demo', label: 'Try it', show: !!demo },
     { id: 'how', label: 'How it works', show: !!p.flow?.length },
     { id: 'features', label: 'Features', show: !!p.features?.length },
+    { id: 'screens', label: 'Screenshots', show: !!p.gallery?.length },
     { id: 'architecture', label: 'Architecture', show: !!(p.layers?.length || p.diagram) },
     { id: 'stack', label: 'Tech stack', show: !!p.stack?.length },
     { id: 'api', label: 'API', show: !!p.api?.length },
@@ -122,6 +123,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   {p.features.map((f, k) => (
                     <Reveal key={f.title} delay={k * 60} className="feature"><span className="feature-dot" aria-hidden="true" /><h3>{f.title}</h3><p>{f.text}</p></Reveal>
                   ))}
+                </div>
+              </section>
+            )}
+
+            {p.gallery && p.gallery.length > 0 && (
+              <section id="screens" className="case-section">
+                <div className="label">{num()} · Screenshots</div>
+                <h2 className="case-h">See it in action</h2>
+                <div style={{ display: 'grid', gap: 18 }}>
+                  {p.gallery.map((g) => <Diagram key={g.src} src={g.src} alt={g.alt} caption={g.caption} />)}
                 </div>
               </section>
             )}
