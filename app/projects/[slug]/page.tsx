@@ -41,6 +41,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     { id: 'hard', label: 'What was hard', show: !!p.challenges?.length },
     { id: 'learned', label: 'What I learned', show: !!(p.lessons?.length || note) },
     { id: 'next', label: 'What’s next', show: !!p.next?.length },
+    { id: 'refs', label: 'Data & citations', show: !!p.citations?.length },
   ].filter((t) => t.show);
   let n = 0;
   const num = () => String(++n).padStart(2, '0');
@@ -228,6 +229,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <div className="label">{num()} · What’s next</div>
                 <h2 className="case-h">If I kept climbing</h2>
                 <ol className="next-list">{p.next.map((x) => <li key={x}>{x}</li>)}</ol>
+              </section>
+            )}
+
+            {p.citations && p.citations.length > 0 && (
+              <section id="refs" className="case-section">
+                <div className="label">{num()} · Data &amp; citations</div>
+                <h2 className="case-h">Standing on shoulders</h2>
+                <ol className="next-list">{p.citations.map((c) => <li key={c.text}>{c.text}{c.href && <> <a href={c.href} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>{c.href.replace(/^https?:\/\//, '')}</a></>}</li>)}</ol>
               </section>
             )}
           </div>
