@@ -230,12 +230,109 @@ export type Project = {
   company?: { name: string; site?: string; private?: boolean }; // built at a job: shows a "Company project" badge
   report?: { href: string; label?: string; size?: string }; // optional download (put the PDF in public/reports/)
   diagram?: { src: string; alt: string; caption?: string }; // optional architecture image (public/images/projects/)
+  gallery?: { src: string; alt: string; caption?: string }[]; // optional screenshots (public/images/projects/)
+  citations?: { text: string; href?: string }[]; // data & paper references
 };
 
 // Case studies are written from each repo's README and code. The `note` and `lessons`
 // are drafts in your voice: read them and make them yours.
 export const projects: Project[] = [
   {
+    slug: 'brain-atlas-3d-tumour-mapping',
+    peak: 'Makalu',
+    eyebrow: 'AI / ML · Medical imaging',
+    featured: true,
+    areas: ['ai', 'web'],
+    tags: ['PyTorch', 'MONAI', 'SegResNet', 'React', 'three.js'],
+    title: 'Brain Atlas: 3D Tumour Mapping',
+    text: 'I trained a 3D deep-learning model on 484 real brain MRIs that outlines tumours with 87% overlap with expert radiologists on patients it has never seen, and built an interactive 3D web viewer to explore its predictions.',
+    metrics: [
+      { v: '87%', l: 'whole-tumour Dice' },
+      { v: '484', l: 'brain MRIs' },
+      { v: '~7 mm', l: 'edge error' },
+    ],
+    code: `${site.github}/brain-atlas-3d-tumour-mapping`,
+    lang: 'Python',
+    tagline: 'A model I trained from scratch outlines brain tumours almost as well as expert radiologists, and you can walk around its answer in 3D.',
+    context: [
+      { label: 'Type', value: 'Deep learning + 3D web app' },
+      { label: 'Data', value: 'Medical Segmentation Decathlon Task01 (BraTS 2016/17), CC BY-SA 4.0' },
+      { label: 'Model', value: 'SegResNet (MONAI), trained end to end' },
+      { label: 'Training', value: '50 epochs · ~10 hours on Kaggle’s free GPU' },
+      { label: 'Note', value: 'Educational project, not a medical device' },
+    ],
+    glance: [
+      { v: '87%', l: 'overlap with experts (Dice, 74 unseen patients)' },
+      { v: '~7 mm', l: 'typical edge error' },
+      { v: '4.7M', l: 'model parameters' },
+      { v: '<7%', l: 'typical tumour-volume error' },
+      { v: '49% → 87%', l: 'no-AI baseline vs my model' },
+    ],
+    gallery: [
+      { src: '/images/projects/brain-atlas-realistic-cut.webp', alt: 'Brain Atlas web app: a realistic 3D brain cut open to show the tumour, with linked MRI slices and a measurements panel', caption: 'A realistic 3D brain cut open to show the tumour, with linked slices and measurements' },
+      { src: '/images/projects/brain-atlas-test-results.webp', alt: 'Box plots of test Dice for whole tumour, tumour core and enhancing tumour against a no-AI baseline, and a scatter plot of model vs expert tumour volume hugging the diagonal', caption: 'Final exam, 74 unseen patients: the model (WT ≈ 0.89 median Dice) far ahead of the no-AI baseline (≈ 0.49), and tumour sizes that track the experts’ almost on the diagonal' },
+      { src: '/images/projects/brain-atlas-test-examples.webp', alt: 'Expert labels next to model predictions for the worst (Dice 0.64), typical (0.89) and best (0.96) test patients', caption: 'Experts vs model on unseen patients: worst (0.64), typical (0.89) and best (0.96)' },
+      { src: '/images/projects/brain-atlas-learning-curves.webp', alt: 'Training Dice loss falling from 0.8 to about 0.13 over 50 epochs, and validation Dice rising and levelling off near 0.84 whole tumour, 0.79 tumour core and 0.75 enhancing tumour', caption: 'Training: loss drops from 0.80 to ~0.13 while validation Dice climbs and holds steady, with no overfitting' },
+      { src: '/images/projects/brain-atlas-prediction-vs-experts.webp', alt: 'Model prediction compared with the expert labels, coloured as match, false alarm and missed', caption: 'Prediction vs experts: match, false alarm and missed voxels' },
+      { src: '/images/projects/brain-atlas-lobe-labels.webp', alt: 'Brain lobes coloured on the MRI slices with lobe names in the 3D view', caption: 'Brain lobes on the slices and in 3D: where is the tumour?' },
+      { src: '/images/projects/brain-atlas-volume-view.webp', alt: 'NiiVue see-through volume render of the MRI scan', caption: 'Volume view: a see-through render of the whole scan' },
+      { src: '/images/projects/brain-atlas-mri-types.webp', alt: 'One slice of patient BRATS_001 in the four MRI types: FLAIR, T1, T1 with contrast and T2', caption: 'The model’s input: the same slice in all 4 MRI types (FLAIR, T1, T1 + contrast, T2)' },
+      { src: '/images/projects/brain-atlas-expert-labels.webp', alt: 'FLAIR slice next to the same slice with the expert tumour labels overlaid in yellow, red and cyan', caption: 'The answer key: experts’ tumour labels the model learned from (oedema, non-enhancing core, enhancing tumour)' },
+    ],
+    problem: 'Outlining a brain tumour on an MRI by hand takes an expert a long time, and a tumour is only 1–2% of the brain. I wanted a model that draws it automatically, and a way for anyone to see, in 3D, where it agrees and disagrees with the experts.',
+    approach: 'Think of it as teaching a student with an answer key. 484 brain scans, each with 4 MRI types (FLAIR, T1, T1 + contrast, T2) plus the experts’ drawing of the tumour. Patients were split into 338 to learn from, 72 for practice quizzes (keep the best version) and 74 locked away for the final exam, never seen during training. On that final exam the model’s whole-tumour outline overlaps the experts’ by 87% (Dice 0.87) with a typical edge error of about 7 mm: close to well-performing published models and far ahead of a no-AI rule (49%).',
+    flow: [
+      { title: 'Cut a cube', text: 'Take a 128×128×128 cube from a scan, about half the time centred on the tumour, because tumours are only 1–2% of the brain.' },
+      { title: 'Guess', text: 'SegResNet predicts which voxels are tumour, as 3 maps: whole tumour, tumour core and enhancing tumour.' },
+      { title: 'Grade', text: 'Compare the guess with the experts’ drawing using Dice loss (how much the two overlap).' },
+      { title: 'Nudge', text: 'Adjust the model’s 4.7 million internal numbers slightly so the next guess is a bit better. Repeat thousands of times.' },
+      { title: 'Quiz & keep the best', text: '50 rounds over all 338 patients (~10 hours on Kaggle). After each round, score the 72 practice patients and keep the best version as best_model.pt.' },
+      { title: 'Final exam', text: 'Score the 74 held-out patients once: 87% whole-tumour overlap with the experts and about 7 mm typical edge error.' },
+    ],
+    features: [
+      { title: 'Pick a case or upload your own', text: 'Load a sample or your own 4-channel MRI (.nii.gz) and switch between FLAIR, T1, T1 + contrast and T2.' },
+      { title: '4 views', text: 'MRI only, expert labels, model prediction, and prediction vs experts (match / false alarm / missed).' },
+      { title: 'Realistic 3D', text: 'A lit, folded brain surface in three.js: rotate it, see the tumour through a glass brain, or cut it open from any side.' },
+      { title: 'Linked slices', text: 'Axial, coronal and sagittal views; click a point in 3D and the slices jump to it.' },
+      { title: 'Numbers', text: 'Tumour volume in mL and Dice score for each tumour region.' },
+      { title: 'Brain lobes', text: 'Lobe colours on the slices, lobe names in 3D, and roughly where the tumour sits.' },
+    ],
+    stack: [
+      { group: 'Model', items: ['PyTorch', 'MONAI', 'SegResNet', 'Dice loss', 'Kaggle GPU'] },
+      { group: 'Backend', items: ['Python', 'FastAPI', 'NiBabel'] },
+      { group: 'Frontend', items: ['React', 'three.js', 'NiiVue', 'Vite'] },
+      { group: 'Desktop', items: ['PyVista'] },
+    ],
+    layers: [
+      { name: 'Data', what: '484 MRIs · 4 channels + expert labels · 338 / 72 / 74 split' },
+      { name: 'Model', what: 'SegResNet · shrinks to see “what”, grows back to draw “where”' },
+      { name: 'Inference', what: 'Python backend serves scans, predictions and measurements' },
+      { name: 'Viewer', what: 'React + three.js 3D brain, linked slices, lobe atlas' },
+    ],
+    decisions: [
+      { title: 'Tumour-centred sampling', why: 'Tumours are only 1–2% of the brain, so about half the training cubes are centred on the tumour or the model learns to predict “no tumour”.' },
+      { title: 'Dice loss', why: 'It measures overlap directly, so tiny tumours count as much as the huge background.' },
+      { title: 'A locked test set', why: '74 patients were never touched during training, so the 87% is an honest score on unseen patients.' },
+    ],
+    challenges: [
+      { title: 'Where it is weaker', text: 'Very small tumours, patients with no active (enhancing) tumour, and occasional stray specks far from the tumour. I know how to fix these: connected-component clean-up and better sampling of small cases.' },
+    ],
+    lessons: [
+      'Close to published good models and far better than a no-AI rule (49%): a free GPU and a careful pipeline go a long way.',
+      'Tumour size is usually within 7% of the experts’, which matters as much as the overlap score.',
+    ],
+    citations: [
+      { text: 'Antonelli M. et al. The Medical Segmentation Decathlon. Nature Communications 13, 4128 (2022).', href: 'https://doi.org/10.1038/s41467-022-30695-9' },
+      { text: 'Simpson A. L. et al. A large annotated medical image dataset for the development and evaluation of segmentation algorithms. arXiv:1902.09063 (2019).', href: 'https://arxiv.org/abs/1902.09063' },
+      { text: 'Menze B. H. et al. The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS). IEEE Transactions on Medical Imaging 34, 1993–2024 (2015).', href: 'https://doi.org/10.1109/TMI.2014.2377694' },
+      { text: 'Bakas S. et al. Advancing The Cancer Genome Atlas glioma MRI collections with expert segmentation labels and radiomic features. Scientific Data 4, 170117 (2017).', href: 'https://doi.org/10.1038/sdata.2017.117' },
+      { text: 'Myronenko A. 3D MRI brain tumor segmentation using autoencoder regularization (SegResNet). arXiv:1810.11654 (2018).', href: 'https://arxiv.org/abs/1810.11654' },
+      { text: 'Rohlfing T. et al. The SRI24 multichannel atlas of normal adult human brain structure. Human Brain Mapping 31, 798–819 (2010).', href: 'https://doi.org/10.1002/hbm.20906' },
+      { text: 'Shattuck D. W. et al. Construction of a 3D probabilistic atlas of human cortical structures. NeuroImage 39, 1064–1080 (2008).', href: 'https://doi.org/10.1016/j.neuroimage.2007.09.031' },
+      { text: 'Data: Medical Segmentation Decathlon, Task01_BrainTumour, via the AWS Registry of Open Data, licensed CC BY-SA 4.0. Educational project, not a medical device.', href: 'https://registry.opendata.aws/msd/' },
+    ],
+    next: ['Remove stray specks far from the main tumour', 'Better handling of very small and non-enhancing tumours'],
+  },  {
     slug: 'student-support-chatbot',
     peak: 'Everest',
     eyebrow: 'University projects · AI',
@@ -619,6 +716,7 @@ export const projects: Project[] = [
     lessons: ['Partitioning and file format matter more for query cost than the query itself.'],
     note: '[Draft: what surprised you about building on AWS data services?]',
   },
+
 ];
 
 export type SideProject = {
